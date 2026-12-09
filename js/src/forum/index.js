@@ -18,11 +18,16 @@ app.initializers.add("v17development-flarum-third-party-login-only", (app) => {
   extend(SignUpModal.prototype, "fields", function (items) {
     // Add welcome message
     if (this.attrs.token && app.forum.attribute("signUpWelcomeText")) {
+      // The provider's email is inserted as a text child, never as markup, so
+      // a crafted address cannot inject HTML.
+      const parts = app.forum.attribute("signUpWelcomeText").split("{email}");
+      const text = parts.map((part, i) =>
+        i === 0 ? part : [<bdi dir="ltr">{this.attrs.email || ""}</bdi>, part]
+      );
+
       items.add(
         "welcome-message",
-        <p className={"SignUpWelcomeText"}>
-          {app.forum.attribute("signUpWelcomeText")}
-        </p>,
+        <p className={"SignUpWelcomeText"}>{text}</p>,
         99
       );
     }

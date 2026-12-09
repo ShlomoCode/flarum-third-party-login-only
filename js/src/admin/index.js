@@ -89,7 +89,7 @@ app.initializers.add("v17development-third-party-login-only", function () {
       label: "New account welcome text",
       help: (
         <span>
-          Give new users a warm welcome with a custom written welcome text.{" "}
+          Give new users a warm welcome with a custom written welcome text. Write {"{email}"} to show the address the provider returned.{" "}
           <a
             href={"https://community.v17.dev/knowledgebase/44"}
             target={"_blank"}
